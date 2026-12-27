@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-pal="kon"><head><meta charset="utf-8">
+<title>שיר בתרגום</title>
+<meta name="claude:search" content="משחק ניחוש שירים בעברית ללא הגבלה יומית. ארבע שורות משיר מוכר, בעיבוד ובתרגום, נחשפות אחת אחת, והשחקן מקליד את שם השיר ויכול לבקש רמז על המבצע. יש מצב לועזי לעברית ומצב הפוך, רצף ומדף תקליטים. עיצוב של עטיפת תקליט על רקע צהוב. Hebrew song guessing game, translated lyrics quiz, unlimited music trivia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#fcfaf2}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0f2540}
+@property --s{syntax:"<color>";inherits:true;initial-value:#0f2540}
+@property --t{syntax:"<color>";inherits:true;initial-value:#fcfaf2}
+@property --btn{syntax:"<color>";inherits:true;initial-value:#c73e3a}
+@property --onbtn{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --card{syntax:"<color>";inherits:true;initial-value:#fff}
+:root{transition:--bg .9s,--ink .9s,--s .9s,--t .9s,--btn .9s,--onbtn .9s,--card .9s}
+:root{color-scheme:light dark;--line:color-mix(in srgb,var(--ink) 22%,transparent);--u:color-mix(in srgb,var(--s) 88%,var(--t));--ok:var(--ink);--no:var(--ink);--v:var(--t)}
+:root[data-pal=kon]{--bg:light-dark(#FCFAF2,#0F2540);--ink:light-dark(#0F2540,#FCFAF2);--s:light-dark(#0F2540,#FCFAF2);--t:light-dark(#FCFAF2,#0F2540);--btn:light-dark(#C73E3A,#C73E3A);--onbtn:light-dark(#FFFFFF,#FFFFFF);--card:light-dark(#FFFFFF,#1B3557)}
+:root[data-pal=sakura]{--bg:light-dark(#FEDFE1,#2B1018);--ink:light-dark(#4A1524,#FEDFE1);--s:light-dark(#8E354A,#8E354A);--t:light-dark(#FEF3F3,#FEF3F3);--btn:light-dark(#8E354A,#FEDFE1);--onbtn:light-dark(#FEF3F3,#4A1524);--card:light-dark(#FEF3F3,#421A26)}
+:root[data-pal=matsuba]{--bg:light-dark(#FBF2E0,#1A2413);--ink:light-dark(#26331C,#FBF2E0);--s:light-dark(#42602D,#42602D);--t:light-dark(#FBF2E0,#FBF2E0);--btn:light-dark(#42602D,#FBF2E0);--onbtn:light-dark(#FBF2E0,#26331C);--card:light-dark(#FFFFFF,#28361E)}
+:root[data-pal=fuji]{--bg:light-dark(#DBD0E6,#221030);--ink:light-dark(#2E1240,#E9E0F2);--s:light-dark(#4A225D,#5B3273);--t:light-dark(#F6F1FA,#F6F1FA);--btn:light-dark(#4A225D,#DBD0E6);--onbtn:light-dark(#F6F1FA,#2E1240);--card:light-dark(#F6F1FA,#341A48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main,section,footer{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:16px}
+h1,h2,.lyric,.big{line-height:1.2;margin:0;font-weight:700}
+h1{font-size:30px}h2{font-size:24px}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:none;font-weight:700;cursor:pointer}
+button.main{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+:focus-visible{outline:3px solid var(--no);outline-offset:2px}
+.modes{display:flex}.modes button{border-radius:0 8px 8px 0}.modes button+button{border-radius:8px 0 0 8px;border-inline-start:0}
+.modes [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;padding-bottom:44px}
+.deck{container-type:inline-size;position:relative;padding-inline-end:22%}
+.sleeve{position:relative;z-index:1;min-height:100cqw;gap:22px;background:var(--s);color:var(--t);padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px #0002,inset 10px 0 0 #0002,0 14px 0 -4px #0003;overflow:hidden}
+.sleeve::before{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:var(--u);bottom:-38%;inset-inline-end:-22%}
+.sleeve>*{position:relative}
+.lyric{font-weight:400;font-size:clamp(19px,2.1vw,24px);line-height:1.35;display:grid;gap:14px}.lyric p{margin:0;text-wrap:balance}.lyric .new{font-weight:700}
+.lyric,.tag,.more,#end,#play{transition:opacity .3s}.swap :is(.lyric,.tag,.more,#end,#play){opacity:0}
+.blur{filter:blur(7px);user-select:none;opacity:.75}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}.tag b,.tag span{display:block;width:fit-content}.tag button{flex:none;border-color:currentColor;min-height:44px;padding:4px 14px}
+.hear{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.hear button{border-color:currentColor;min-height:44px;padding:4px 14px}.hear small{font-size:14px}
+.more{border-top:1px solid;padding-top:10px;font-size:16px}.more bdi{display:block;margin-top:4px;overflow-wrap:anywhere}
+.steps{display:flex;justify-content:center;list-style:none;margin:20px 0;padding:0}.steps li{border:2px solid var(--ink);border-radius:50%;width:36px;height:36px;padding:0;display:grid;place-items:center;font-weight:700;font-size:16px}.steps li+li{margin-inline-start:26px;position:relative}.steps li+li::before{content:"";position:absolute;inset-inline-end:calc(100% + 2px);width:26px;height:3px;background:var(--ink)}.steps .on{background:var(--btn);color:var(--onbtn)}
+.ask{display:flex;gap:8px}.ask input{flex:1}.ask button{min-height:52px}#line{width:100%}
+#intro{max-width:620px;padding-block:24px 64px}#intro div{background:var(--s);color:var(--t);padding:clamp(22px,5vw,40px);margin-bottom:20px;box-shadow:0 14px 0 -4px #0003}#intro h2{font-size:32px}#intro p{font-size:17px;margin:14px 0 0}
+.side{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:end;color:var(--v)}
+.disc{position:absolute;top:3%;width:73%;aspect-ratio:1;left:22%;border-radius:50%;transition:transform .6s;background:radial-gradient(circle,var(--bg) 0 3%,var(--btn) 3.4% 17%,#15101a 17.5% 19%,transparent 19.2%),conic-gradient(#fff0 0 8%,#fff3 14%,#fff0 20% 58%,#fff3 64%,#fff0 70%),repeating-radial-gradient(circle,#1b1420 0 3px,#2c2333 3.5px 4px)}
+label{font-weight:700}
+input{width:100%;min-height:52px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#msg{min-height:26px;margin:6px 0;font-weight:700;color:var(--no)}
+.wrong{text-decoration:line-through;font-size:15px;margin:0 0 10px}
+.big{font-size:clamp(30px,4.4vw,44px);overflow-wrap:anywhere}
+#end p{margin:6px 0 14px}.good{color:var(--ok)}.bad{color:var(--no)}
+a{color:inherit;font-weight:700}
+.low{background:var(--card)}.low section{padding-block:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px}
+.stats{display:flex;gap:26px;margin:14px 0}.stats b{display:block;font:700 32px/1.2 Rubik,Arial,sans-serif}
+.bar{display:grid;grid-template-columns:76px 1fr 30px;gap:8px;align-items:center;font-size:15px}.bar i{height:14px;background:var(--btn);min-width:2px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:16px}
+.shelf div{aspect-ratio:1;padding:9px;background:var(--s);color:var(--t);font-weight:700;font-size:14px;line-height:1.15;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+footer{padding-block:18px;font-size:14px}
+@media(max-width:760px){main,.low section{grid-template-columns:minmax(0,1fr)}h1{font-size:26px}.modes button{padding-inline:12px}.lyric{font-size:clamp(18px,5vw,24px)}.deck{max-width:520px;padding-inline-end:12%}.disc{left:12%;width:82%;--k:.5}}
+@media(prefers-reduced-motion:reduce){.disc,:root,.lyric,.tag,.more,#end,#play{transition:none!important}}
+</style></head><body>
+<header><h1>שיר בתרגום</h1><button id="help">איך משחקים?</button><div class="modes" role="group" aria-label="סוג המשחק"><button id="mf">לועזי בעברית</button><button id="mh">מהפך: עברי באנגלית</button></div></header>
+<section id="intro" hidden><div><h2>איך משחקים?</h2><p>בכל סיבוב מוצג שיר מוכר, מתורגם. מתחילים משורה אחת וכותבים את שם השיר.</p><p>טעות, או בקשה לעוד שורה, חושפת את השורה הבאה. יש ארבע שורות בסך הכול. הן לא בהכרח מהפתיחה או מהפזמון, ולא כל השירים להיטים.</p><p>תקועים? בקשו רמז ותגלו מי שר ומתי. כשנגמר שיר, תמיד יש עוד אחד.</p></div><button class="main" id="go">התחילו</button></section>
+<main id="game">
+<div class="deck" id="deck"><div class="disc" id="disc"></div><div class="sleeve"><div class="tag"><div><b id="tt"></b><span id="ta"></span></div><button id="hint"></button></div><div class="lyric" id="lyric" aria-live="polite"></div><div class="hear" id="hear" hidden><button id="playb">השמיעו לי רמז</button><small>באדיבות iTunes</small></div><div class="more" id="more"></div><div class="side"><span id="left"></span></div></div></div>
+<div>
+<div id="play">
+<button class="main" id="line"></button>
+<ol class="steps" id="steps"></ol>
+<form id="form"><label for="q">מה שם השיר?</label><div class="ask"><input id="q" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="main">ניחוש</button></div></form>
+<p id="msg" role="status"></p><p class="wrong" id="wrong"></p>
+</div>
+<div id="end" hidden><p id="res" role="status"></p><div class="big" id="title"></div><p id="info"></p>
+<div class="row"><button class="main" id="next">השיר הבא</button><button id="share">העתקת תוצאה</button></div>
+<p class="row"><a id="yt" target="_blank" rel="noopener">להשמעת השיר</a><a id="ly" target="_blank" rel="noopener">למילים המקוריות</a><a id="am" target="_blank" rel="noopener" hidden>ב־Apple Music</a></p></div>
+</div>
+</main>
+<div class="low"><section><div><h2>התוצאות שלי</h2><div class="stats" id="stats"></div><div id="bars"></div></div><div><h2>המדף שלי</h2><div id="empty">כל שיר שתסיימו יתווסף לכאן כתקליט.</div><div class="shelf" id="shelf"></div></div></section></div>
+<footer>השורות הן תרגום ועיבוד חופשי, ולא תמיד לפי הסדר בשיר. ההתקדמות נשמרת בדפדפן הזה בלבד.</footer>
+<script src="songs.js"></script>
+<script>{
+const $=i=>document.getElementById(i),KEY='shir-betirgum',LAST=4,PALS=['kon','sakura','matsuba','fuji'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u05b0-\u05c7]/g,'').toLowerCase().replace(/[^a-z0-9א-ת]+/g,' ').trim();
+const find=(m,t)=>SONGS[m].find(s=>s.title===t);
+// ניחוש נכון: שם השיר או הכינוי שלו, בסלחנות לסימני פיסוק, "the" ושגיאות הקלדה קטנות
+const flat=t=>norm(t.replace(/['’׳]/g,'').replace(/&/g,' and ')).replace(/^(the|a) /,'').replace(/ /g,'');
+const names=s=>[s.title,s.title.replace(/\(.*?\)/g,''),...s.alias.split('/')].map(flat);
+function dist(a,b){let d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]!==b[j-1]));p=t}}return d[b.length]}
+const hit=(g,s)=>names(s).some(n=>dist(flat(g),n)<=(n.length>=10?2:n.length>=6?1:0));
+let S={v:2,mode:'f',cur:{},seen:{f:[],h:[]},log:[],intro:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const cur=()=>S.cur[S.mode];
+const song=()=>find(S.mode,cur().t);
+function deal(){
+  const m=S.mode;let pool=SONGS[m].filter(s=>!S.seen[m].includes(s.title));
+  if(!pool.length){const last=S.cur[m]?.t;S.seen[m]=[];pool=SONGS[m].filter(s=>s.title!==last)}
+  const s=pool[Math.floor(Math.random()*pool.length)];
+  S.seen[m].push(s.title);S.cur[m]={t:s.title,step:1,hint:0,wrong:[],done:null,pal:S.pal=((S.pal??-1)+1)%PALS.length};
+}
+const mask=t=>t.split(' ').map(w=>{let first=true;return[...w].map(c=>/[\p{L}\p{N}]/u.test(c)?(first?(first=false,c):'_'):c).join('\u2009')}).join('\u2003');
+const FAKE={f:['','מילים שעוד לא רואים כאן','שורה סודית שמחכה לתורה','ועוד קצת מהשיר בסוף'],h:['','words you cannot see yet','a hidden line that waits','and a bit more of the song']};
+const lines=n=>n===1?'שורה אחת':n+' שורות';
+const G=n=>n===1?'רמז אחד':n+' רמזים';
+// השמעה: הקישורים נאספו מראש ב-clips.json (ראו tools/clips.js). בלי קטע מתאים הכפתור לא מופיע.
+const CLIP=10,audio=new Audio();audio.preload='none';let clips={};
+const stop=()=>{audio.pause();$('playb').textContent='השמיעו לי רמז'};
+audio.addEventListener('timeupdate',()=>{if(audio.currentTime>=CLIP)stop()});audio.addEventListener('ended',stop);
+if(!window.claude&&location.protocol!=='file:')fetch('clips.json').then(r=>r.json()).then(x=>{clips=x;render()}).catch(()=>{});
+function render(){
+  const c=cur(),s=song(),over=c.done!==null,h=c.hint;
+  document.documentElement.dataset.pal=PALS[c.pal]||PALS[0];
+  $('intro').hidden=S.intro;$('game').hidden=!S.intro;
+  $('mf').setAttribute('aria-pressed',S.mode==='f');$('mh').setAttribute('aria-pressed',S.mode==='h');
+  $('lyric').dir=S.mode==='f'?'rtl':'ltr';
+  $('lyric').innerHTML=s.rows.map((r,i)=>over||i<c.step?`<p class="${!over&&i===c.step-1?'new':''}">${esc(r)}</p>`:`<p class="blur" aria-hidden="true">${FAKE[S.mode][i]}</p>`).join('');
+  const veil=(e,show,t)=>{e.className=show?'':'blur';e.innerHTML=show?`<bdi>${esc(t)}</bdi>`:'שם סודי כלשהו';e.toggleAttribute('aria-hidden',!show)};
+  veil($('tt'),over,s.title);veil($('ta'),over||h>0,s.artist+', '+s.year);
+  $('hint').hidden=over||h>1;$('hint').textContent=h?'עוד רמז':'תנו לי רמז';
+  $('more').hidden=over||h<2;$('more').innerHTML=h<2?'':`${esc(s.story)}<bdi>${esc(mask(s.title))}</bdi>`;
+  const clip=clips[s.m+s.title];$('hear').hidden=!clip?.url||(!over&&h<1);
+  $('am').hidden=!clip?.link||!over;if(clip?.link)$('am').href=clip.link;
+  $('disc').style.transform=`translateX(calc(var(--k,1)*-${over?28:(c.step-1)*8}%))`;
+  const n=SONGS[S.mode].length-S.seen[S.mode].length;$('left').textContent=n?`עוד ${n} שירים בערימה`:'השיר האחרון בערימה';
+  $('play').hidden=over;$('end').hidden=!over;
+  $('line').textContent=c.step<LAST?'הציגו לי עוד שורה מהשיר':'גלו לי את שם השיר';
+  $('steps').innerHTML=[1,2,3,4].map(i=>`<li class="${i<=c.step?'on':''}"${i===c.step?' aria-current="step"':''}>${i}</li>`).join('');
+  $('wrong').innerHTML=c.wrong.map(w=>`<bdi>${esc(w)}</bdi>`).join(' · ');
+  if(over){
+    $('res').className=c.done?'good':'bad';$('res').innerHTML=`<b>${c.done?`נכון! זיהית אחרי ${lines(c.done)}${h?' ו'+(h===1?'רמז אחד':'שני רמזים'):''}`:'לא נורא, הפעם לא הצלחת לזהות את השיר'}</b>`;
+    $('title').innerHTML=`<bdi>${esc(s.title)}</bdi>`;$('info').innerHTML=`<bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}. ${esc(s.story)}`;
+    const q=encodeURIComponent(s.title+' '+s.artist);$('yt').href='https://www.youtube.com/results?search_query='+q;$('ly').href='https://www.google.com/search?q='+q+(S.mode==='f'?'+lyrics':'+%D7%9E%D7%99%D7%9C%D7%99%D7%9D');$('share').textContent='העתקת תוצאה';
+  }
+  stats();
+}
+function stats(){
+  const L=S.log,w=L.filter(x=>x.n).length;let run=0,best=0;for(const x of L){run=x.n?run+1:0;best=Math.max(best,run)}
+  $('stats').innerHTML=[[w+'/'+L.length,'זוהו'],[run,'רצף'],[best,'רצף שיא']].map(([a,b])=>`<div><b dir="ltr">${a}</b>${b}</div>`).join('');
+  $('bars').innerHTML=[1,2,3,4,0].map(p=>{const n=L.filter(x=>x.n===p).length;return`<div class="bar"><span>${p?lines(p):'פספוס'}</span><i style="width:${L.length?n/L.length*100:0}%"></i><span>${n}</span></div>`}).join('');
+  $('empty').hidden=!!L.length;
+  $('shelf').innerHTML=L.slice(-15).reverse().map(x=>{const s=find(x.m,x.t);return s?`<div><bdi>${esc(s.title)}</bdi><span>${x.n?lines(x.n):'פספוס'}</span></div>`:''}).join('');
+}
+function finish(n){const c=cur();c.done=n;S.log.push({t:c.t,m:S.mode,n,h:c.hint});save();render();$('next').focus({preventScroll:true});$('deck').scrollIntoView({block:'nearest'})}
+function advance(){const c=cur();if(c.step<LAST)c.step++;save();render()}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const g=$('q').value.trim(),c=cur();
+  if(!flat(g)){$('msg').textContent='כתבו שם של שיר';return}
+  if(hit(g,song())){$('q').value='';return finish(c.step)}
+  c.wrong.push(g);$('q').value='';const more=c.step<LAST;advance();
+  $('msg').textContent=more?'תשובה לא נכונה, נחשפה עוד שורה':'תשובה לא נכונה, נסו שוב';
+});
+$('line').addEventListener('click',()=>{$('msg').textContent='';cur().step<LAST?advance():finish(0)});
+$('hint').addEventListener('click',()=>{cur().hint++;save();render()});
+$('playb').addEventListener('click',async()=>{
+  if(!audio.paused)return stop();
+  const u=clips[song().m+song().title]?.url;if(!u)return;
+  if(audio.src!==u)audio.src=u;audio.currentTime=0;$('playb').textContent='עצירה';
+  try{await audio.play()}catch(e){if(e.name!=='AbortError'){stop();$('playb').textContent='ההשמעה לא הצליחה'}}
+});
+$('help').addEventListener('click',()=>{S.intro=!S.intro;render()});
+$('go').addEventListener('click',()=>{S.intro=true;save();render()});
+// מעבר בין שירים: התוכן נמוג, הצבעים מתחלפים בהדרגה, והשיר הבא מופיע
+let busy=false;
+function swap(go){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
+  if(busy)return;busy=true;$('game').classList.add('swap');
+  setTimeout(()=>{go();scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(()=>requestAnimationFrame(()=>$('game').classList.remove('swap')));busy=false},300);
+}
+$('next').addEventListener('click',()=>swap(()=>{stop();deal();save();$('msg').textContent='';render()}));
+const mode=m=>{stop();S.mode=m;if(!S.cur[m])deal();$('q').value='';$('msg').textContent='';save();render()};
+$('mf').addEventListener('click',()=>S.mode!=='f'&&swap(()=>mode('f')));$('mh').addEventListener('click',()=>S.mode!=='h'&&swap(()=>mode('h')));
+$('share').addEventListener('click',async()=>{
+  const c=cur(),t=`שיר בתרגום\n"${song().rows[0]}"\n${c.done?'זיהיתי אחרי '+lines(c.done)+(c.hint?', עם '+G(c.hint):', בלי רמזים'):'לא זיהיתי'}\nמה השיר?`;
+  try{await navigator.clipboard.writeText(t);$('share').textContent='הועתק'}catch{$('share').textContent='ההעתקה נחסמה'}
+});
+function start(d){
+  let o=d?.log?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o?.log&&o.seen&&o.cur){
+    if(o.v!==2){ // גרסה קודמת: ניקוד 1-5 במקום מספר שורות
+      o.log=o.log.map(x=>({t:x.t,m:x.m,n:x.p?Math.min(LAST,6-x.p):0,h:0}));
+      for(const m of['f','h'])if(o.cur[m]?.done===null)o.seen[m]=o.seen[m].filter(t=>t!==o.cur[m].t);
+      o.cur={};o.v=2;o.intro=false;
+    }
+    S=o;
+  }
+  for(const m of['f','h'])if(S.cur[m]&&!find(m,S.cur[m].t))delete S.cur[m];
+  mode(S.mode);
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
