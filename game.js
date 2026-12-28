@@ -6,7 +6,9 @@ const flat = t => norm(t.replace(/['’׳]/g, '').replace(/&/g, ' and ')).replac
 // ניחוש נכון: שם השיר או הכינוי שלו, בסלחנות לסימני פיסוק, "the" ושגיאות הקלדה קטנות
 const names = s => [s.title, s.title.replace(/\(.*?\)/g, ''), ...s.alias.split('/')].map(flat);
 function dist(a, b) { let d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; } } return d[b.length]; }
-const hit = (g, s) => names(s).some(n => dist(flat(g), n) <= (n.length >= 10 ? 2 : n.length >= 6 ? 1 : 0));
+// שם מדויק של שיר אחר לא נחשב שגיאת הקלדה (Back in Black מול Back to Black)
+const other = (g, s) => !names(s).includes(flat(g)) && SONGS[s.m].some(o => o !== s && names(o).includes(flat(g)));
+const hit = (g, s) => !other(g, s) && names(s).some(n => dist(flat(g), n) <= (n.length >= 10 ? 2 : n.length >= 6 ? 1 : 0));
 const find = (m, t) => SONGS[m].find(s => s.title === t);
 
 // D = מה שנשמר בדפדפן (אותו מבנה כמו בגרסה הקודמת, כדי שההתקדמות לא תאבד). S = מה שהתצוגה קוראת
