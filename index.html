@@ -96,13 +96,13 @@ function poem(){const s=S.song,o=S.done!==null;$('poem').dir=S.mode==='f'?'rtl':
   $('poem').innerHTML=s.rows.map((t,i)=>{const open=o||i<S.step;return`<li class="${open?(i<S.step-1&&!o?'old':''):'shut'}" style="--w:${W[(i+s.title.length)%4]};--h:${hs[i]}px"><span>${open?esc(t):'&nbsp;'}</span>${!open&&i===S.step?`<button tabindex="-1" aria-hidden="true"></button>`:''}<div class="mist"><i></i><i></i></div></li>`}).join('');
   const b=$('poem').querySelector('button');if(b)b.onclick=()=>Game.more()}
 function openLine(){const li=$('poem').children[S.step-1];if(!li)return poem();[...$('poem').children].forEach((e,i)=>e.classList.toggle('old',i<S.step-1));
-  li.querySelector('span').textContent=S.song.rows[S.step-1];li.querySelector('button')?.remove();requestAnimationFrame(()=>li.classList.remove('shut'));
+  li.querySelector('span').textContent=S.song.rows[S.step-1];li.querySelector('button')?.remove();void li.offsetWidth;li.classList.remove('shut');
   const nx=$('poem').children[S.step];if(nx){const b=document.createElement('button');b.tabIndex=-1;b.ariaHidden='true';b.onclick=()=>Game.more();nx.insertBefore(b,nx.lastElementChild)}}
 function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=S.pal;
   $('mf').setAttribute('aria-pressed',S.mode==='f');$('mh').setAttribute('aria-pressed',S.mode==='h');
   // החותמת היא הרמז הראשון, ואחריו היא מתחלפת בכפתור ההשמעה. לשיר בלי קטע היא נעלמת
   $('art').classList.toggle('h',S.mode==='h');$('q').placeholder=S.mode==='f'?'שם השיר באנגלית':'שם השיר בעברית';
-  const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את החתימה</small>':(S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע')+'<small>באדיבות iTunes</small>';
+  const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את הרמז</small>':(S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע')+'<small>באדיבות iTunes</small>';
   $('ask').hidden=o;$('fin').hidden=!o;$('coll').querySelector('b').textContent=S.log.length;
   const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s dir="auto">${esc(S.wrong.at(-1))}</s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
   $('more').innerHTML=S.step===4?'לגלות את השיר':`עוד שורה<small>(${S.step+1} מתוך 4)</small>`;
@@ -129,6 +129,8 @@ $('cls').onclick=()=>$('dlg').close();
 const dirq=()=>$('q').dir=$('q').value?'auto':'rtl';// לועזי: רק אותיות לטיניות. עברי: רק אותיות עבריות. מספרים, רווחים ופיסוק מותרים בשניהם
 const only=()=>{const q=$('q'),bad=S.mode==='f'?/(?!\p{Script=Latin})\p{L}/gu:/(?!\p{Script=Hebrew})\p{L}/gu,v=q.value.replace(bad,'');
   if(v!==q.value){const at=q.value.slice(0,q.selectionStart).replace(bad,'').length;q.value=v;q.setSelectionRange(at,at);ui();$('tips').insertAdjacentHTML('afterbegin',`<span>${S.mode==='f'?'כאן כותבים רק באנגלית':'כאן כותבים רק בעברית'}</span>`)}dirq()};
-$('q').oninput=e=>{if(!e.isComposing)only()};$('q').addEventListener('compositionend',only);let rt,sz='';new ResizeObserver(()=>{const k=$('art').clientWidth+'x'+$('art').clientHeight;if(!sz||k===sz){sz=k;return}sz=k;clearTimeout(rt);rt=setTimeout(()=>{measure();poem();paint()},120)}).observe($('art'));
+$('q').oninput=e=>{if(!e.isComposing)only()};$('q').addEventListener('compositionend',only);let rt,sz='';new ResizeObserver(()=>{const k=$('art').clientWidth+'x'+$('art').clientHeight;if(!sz||k===sz){sz=k;return}sz=k;clearTimeout(rt);rt=setTimeout(relay,120)}).observe($('art'));
+// הפונט משנה את שבירת השורות, אז מודדים שוב אחרי שהוא נטען (עברית ולטינית נטענות בנפרד)
+const relay=()=>{measure();poem();paint()};document.fonts.addEventListener('loadingdone',relay);
 Game.start();if(!S.intro)$('hlp').showModal();
 }</script></body></html>
