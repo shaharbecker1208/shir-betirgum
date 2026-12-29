@@ -78,7 +78,7 @@ dialog>div{padding:18px clamp(16px,4vw,56px)}dialog header{position:sticky;top:0
 <footer><div id="ask"><form id="form"><input id="q" aria-label="מה שם השיר?" placeholder="שם השיר באנגלית" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="rtl"><button class="go" aria-label="ניחוש"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button></form><button id="more"></button><div class="tips" id="tips" role="status"></div></div>
 <div id="fin" hidden><div><p id="how"></p><h2 id="ttl"></h2><p id="inf"></p><div class="end"><a id="yt" target="_blank" rel="noopener">ליוטיוב</a><a id="ly" target="_blank" rel="noopener">למילים</a><a id="am" target="_blank" rel="noopener">ל־Apple Music</a><button id="share">העתקת תוצאה</button></div></div><button id="next">לשיר הבא</button></div></footer>
 <dialog id="dlg"><div><header><h2>האוסף שלי</h2><button id="cls">סגירה</button></header><div id="stats"></div><div class="wall" id="wall"></div></div></dialog>
-<dialog id="hlp" aria-labelledby="hh"><div class="how"><h2 id="hh">איך משחקים?</h2><p>לפניכם שיר מוכר, מתורגם. מתחילים משורה אחת וכותבים את שם השיר: באנגלית לשיר לועזי, בעברית לשיר עברי.</p><p>טעות, או לחיצה על "עוד שורה", חושפת את השורה הבאה ומדפיסה עוד שכבה בתמונה. יש ארבע שורות, ולא תמיד מהפתיחה או מהפזמון.</p><p>תקועים? החותמת "מי שר?" מגלה את המבצע והשנה, ואחריה אפשר להשמיע קטע קצר.</p><button id="go">למשחק</button><small>השורות הן תרגום ועיבוד חופשי, ולא תמיד לפי הסדר בשיר. ההתקדמות נשמרת בדפדפן הזה בלבד.</small></div></dialog>
+<dialog id="hlp" aria-labelledby="hh"><div class="how"><h2 id="hh">איך משחקים?</h2><p>לפניכם שיר מוכר, מתורגם. מתחילים משורה אחת וכותבים את שם השיר: באנגלית לשיר לועזי, בעברית לשיר עברי.</p><p>טעות, או לחיצה על "עוד שורה", חושפת את השורה הבאה ומדפיסה עוד שכבה בתמונה. יש ארבע שורות, ולא תמיד מהפתיחה או מהפזמון.</p><p>תקועים? החותמת "מי שר?" מגלה את המבצע והשנה, ואחריה אפשר להשמיע קטע קצר.</p><button id="go">למשחק</button><small>השורות הן תרגום ועיבוד חופשי, ולא תמיד לפי הסדר בשיר. ההתקדמות נשמרת בדפדפן הזה בלבד. קטעי השמע באדיבות iTunes.</small></div></dialog>
 <script src="songs.js"></script><script src="game.js"></script><script src="scene.js"></script>
 <script>{
 const $=i=>document.getElementById(i),S=Game.S;
@@ -102,7 +102,7 @@ function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=
   $('mf').setAttribute('aria-pressed',S.mode==='f');$('mh').setAttribute('aria-pressed',S.mode==='h');
   // החותמת היא הרמז הראשון, ואחריו היא מתחלפת בכפתור ההשמעה. לשיר בלי קטע היא נעלמת
   $('art').classList.toggle('h',S.mode==='h');$('q').placeholder=S.mode==='f'?'שם השיר באנגלית':'שם השיר בעברית';
-  const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את הרמז</small>':(S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע')+'<small>באדיבות iTunes</small>';
+  const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את הרמז</small>':S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע';
   $('ask').hidden=o;$('fin').hidden=!o;$('coll').querySelector('b').textContent=S.log.length;
   const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s dir="auto">${esc(S.wrong.at(-1))}</s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
   $('more').innerHTML=S.step===4?'לגלות את השיר':`עוד שורה<small>(${S.step+1} מתוך 4)</small>`;
