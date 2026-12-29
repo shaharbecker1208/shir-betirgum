@@ -42,7 +42,7 @@ header button{opacity:.72;font-size:16px;white-space:nowrap}header [aria-pressed
 .mist i{position:absolute;height:52%;border-radius:99px;background:var(--paper)}
 .mist i:nth-child(1){top:0;inset-inline:0 14%}.mist i:nth-child(2){bottom:0;inset-inline:9% 0}
 li:not(.shut) .mist{opacity:0;transform:translateX(-24%)}[dir=ltr] li:not(.shut) .mist{transform:translateX(24%)}
-.shut button{position:absolute;inset:0;width:100%;z-index:1;font-size:clamp(17px,.55em,22px);text-align:start;padding-inline-start:16%;min-height:0}
+.shut button{position:absolute;inset:0;width:100%;z-index:1;min-height:0}
 .shut button::before{content:"";position:absolute;inset:-6px 0}
 .shut button:hover+.mist{transform:translateX(-2.5%)}
 #sig{position:absolute;inset-inline-end:clamp(14px,2.6vw,34px);bottom:clamp(14px,2.6vw,34px);background:var(--seal);color:#fff;padding:9px 16px;outline:1.5px solid #fff;outline-offset:-6px;text-align:center;font-size:18px;line-height:1.2;max-width:62%;min-height:58px;transition:transform .3s}
@@ -55,11 +55,12 @@ footer{padding:12px 0 clamp(12px,2.4vh,24px);min-height:112px}
 form{display:flex;align-items:center;gap:14px}
 #q{flex:1;font-size:clamp(23px,2.9vw,34px);height:56px;border-bottom:2px solid var(--ink);outline:0;caret-color:var(--seal)}
 #q::placeholder{color:var(--ink);opacity:.56}#q:focus{border-bottom-color:var(--seal);box-shadow:0 1px 0 var(--seal)}
-.go{flex:none;width:58px;height:58px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;transition:transform .2s}.go:hover{transform:rotate(-8deg) scale(1.06)}
+.go{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .2s}.go:hover{transform:rotate(-8deg) scale(1.06)}
 .go svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tips{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;font-size:16px;min-height:44px}
-.tips button{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--seal)}
-.tips s{opacity:.6}
+#ask{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center}.tips{grid-column:1/-1}
+#more{background:var(--seal);color:#fff;font-size:20px;min-height:58px;min-width:232px;padding:0 24px;transition:transform .2s}#more:hover{transform:translateY(-2px)}#more:active{transform:translateY(1px)}#more small{font-size:16px;margin-inline-start:8px}
+.tips s{opacity:.6;display:inline-block;max-width:min(24em,34vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #fin{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;min-height:88px}
 #fin>div{flex:1 1 300px}#fin h2{font-weight:400;font-size:clamp(30px,4.6vw,56px);line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}#fin p{font-size:17px}
 #next{background:var(--ink);color:var(--paper);font-size:20px;padding:0 30px;min-height:58px;transition:background .3s}#next:hover{background:var(--seal);color:#fff}
@@ -69,12 +70,12 @@ dialog>div{padding:18px clamp(16px,4vw,56px)}dialog header{position:sticky;top:0
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px;padding-block:14px}
 .wall svg{width:100%;aspect-ratio:3/4;border:2px solid var(--ink);display:block}.wall .ink{opacity:1;transform:none}.wall .key{display:none}.wall p{font-size:16px;line-height:1.25;margin-top:8px}
 [hidden]{display:none!important}
-@media(max-width:640px){.long{display:none}.short{display:inline}header{min-height:54px;gap:16px}footer{min-height:176px}.end{gap:0 14px}#inf .st{display:none}header{gap:13px!important}#fin{flex-wrap:nowrap;gap:14px;min-height:112px}#fin>div{flex:1 1 0}#next{padding:0 16px;font-size:18px;flex:none}#seal{bottom:16px}}
+@media(max-width:640px){.long{display:none}.short{display:inline}header{min-height:54px;gap:16px}footer{min-height:188px;padding:10px 0}#ask{grid-template-columns:1fr;gap:8px}#more{min-height:52px}.tips{min-height:44px;align-content:start;line-height:1.35}.end{gap:0 14px}#inf .st{display:none}header{gap:13px!important}#fin{flex-wrap:nowrap;gap:14px;min-height:112px}#fin>div{flex:1 1 0}#next{padding:0 16px;font-size:18px;flex:none}#seal{bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>שיר בתרגום</h1><button id="mf"><span class="long">לועזי בעברית</span><span class="short">לועזי</span></button><button id="mh"><span class="long">עברי באנגלית</span><span class="short">עברי</span></button><button id="coll">האוסף<b>0</b></button><button id="help" aria-label="איך משחקים?">?</button></header>
 <main id="art"><svg id="scene" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><canvas id="grain" aria-hidden="true"></canvas><ol id="poem" aria-live="polite"></ol><button id="sig"></button><div id="seal" hidden></div></main>
-<footer><div id="ask"><form id="form"><input id="q" aria-label="מה שם השיר?" placeholder="שם השיר באנגלית" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="rtl"><button class="go" aria-label="ניחוש"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button></form><div class="tips" id="tips" role="status"></div></div>
+<footer><div id="ask"><form id="form"><input id="q" aria-label="מה שם השיר?" placeholder="שם השיר באנגלית" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="rtl"><button class="go" aria-label="ניחוש"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button></form><button id="more"></button><div class="tips" id="tips" role="status"></div></div>
 <div id="fin" hidden><div><p id="how"></p><h2 id="ttl"></h2><p id="inf"></p><div class="end"><a id="yt" target="_blank" rel="noopener">ליוטיוב</a><a id="ly" target="_blank" rel="noopener">למילים</a><a id="am" target="_blank" rel="noopener">ל־Apple Music</a><button id="share">העתקת תוצאה</button></div></div><button id="next">להדפס הבא</button></div></footer>
 <dialog id="dlg"><div><header><h2>האוסף שלי</h2><button id="cls">סגירה</button></header><div id="stats"></div><div class="wall" id="wall"></div></div></dialog>
 <dialog id="hlp" aria-labelledby="hh"><div class="how"><h2 id="hh">איך משחקים?</h2><p>לפניכם שיר מוכר, מתורגם. מתחילים משורה אחת וכותבים את שם השיר: באנגלית לשיר לועזי, בעברית לשיר עברי.</p><p>טעות, או לחיצה על "עוד שורה", חושפת את השורה הבאה ומדפיסה עוד שכבה בתמונה. יש ארבע שורות, ולא תמיד מהפתיחה או מהפזמון.</p><p>תקועים? החותמת "מי שר?" מגלה את המבצע והשנה, ואחריה אפשר להשמיע קטע קצר.</p><button id="go">למשחק</button><small>השורות הן תרגום ועיבוד חופשי, ולא תמיד לפי הסדר בשיר. ההתקדמות נשמרת בדפדפן הזה בלבד.</small></div></dialog>
@@ -92,11 +93,11 @@ function layers(){const n=S.done!==null?4:S.step;[...$('scene').querySelectorAll
 function grain(W,H){const c=$('grain');c.width=W;c.height=H;const x=c.getContext('2d');let y=0;x.lineWidth=1;while(y<H){y+=1.5+Math.random()*5;x.strokeStyle=`rgba(255,255,255,${Math.random()*.075})`;x.beginPath();const a=Math.random()*6,k=140+Math.random()*300;for(let i=0;i<=W;i+=24)x.lineTo(i,y+Math.sin((i+a*90)/k)*3.2);x.stroke()}
   for(let i=0;i<W*H/900;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.16})`;x.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*3,1)}}
 function poem(){const s=S.song,o=S.done!==null;$('poem').dir=S.mode==='f'?'rtl':'ltr';const W=['92%','74%','86%','66%'];
-  $('poem').innerHTML=s.rows.map((t,i)=>{const open=o||i<S.step;return`<li class="${open?(i<S.step-1&&!o?'old':''):'shut'}" style="--w:${W[(i+s.title.length)%4]};--h:${hs[i]}px"><span>${open?esc(t):'&nbsp;'}</span>${!open&&i===S.step?`<button dir="rtl">עוד שורה</button>`:''}<div class="mist"><i></i><i></i></div></li>`}).join('');
+  $('poem').innerHTML=s.rows.map((t,i)=>{const open=o||i<S.step;return`<li class="${open?(i<S.step-1&&!o?'old':''):'shut'}" style="--w:${W[(i+s.title.length)%4]};--h:${hs[i]}px"><span>${open?esc(t):'&nbsp;'}</span>${!open&&i===S.step?`<button tabindex="-1" aria-hidden="true"></button>`:''}<div class="mist"><i></i><i></i></div></li>`}).join('');
   const b=$('poem').querySelector('button');if(b)b.onclick=()=>Game.more()}
 function openLine(){const li=$('poem').children[S.step-1];if(!li)return poem();[...$('poem').children].forEach((e,i)=>e.classList.toggle('old',i<S.step-1));
   li.querySelector('span').textContent=S.song.rows[S.step-1];li.querySelector('button')?.remove();requestAnimationFrame(()=>li.classList.remove('shut'));
-  const nx=$('poem').children[S.step];if(nx){const b=document.createElement('button');b.dir='rtl';b.textContent='עוד שורה';b.onclick=()=>Game.more();nx.insertBefore(b,nx.lastElementChild)}}
+  const nx=$('poem').children[S.step];if(nx){const b=document.createElement('button');b.tabIndex=-1;b.ariaHidden='true';b.onclick=()=>Game.more();nx.insertBefore(b,nx.lastElementChild)}}
 function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=S.pal;
   $('mf').setAttribute('aria-pressed',S.mode==='f');$('mh').setAttribute('aria-pressed',S.mode==='h');
   // החותמת היא הרמז הראשון, ואחריו היא מתחלפת בכפתור ההשמעה. לשיר בלי קטע היא נעלמת
@@ -104,7 +105,7 @@ function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=
   const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את החתימה</small>':(S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע')+'<small>באדיבות iTunes</small>';
   $('ask').hidden=o;$('fin').hidden=!o;$('coll').querySelector('b').textContent=S.log.length;
   const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s><bdi>${esc(S.wrong.at(-1))}</bdi></s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
-  if(S.step===4)t.push('<button data-a="more">לגלות את השיר</button>');
+  $('more').innerHTML=S.step===4?'לגלות את השיר':`עוד שורה<small>(${S.step+1} מתוך 4)</small>`;
   $('tips').innerHTML=t.join('');
   if(o){$('how').textContent=S.done?`נכון, אחרי ${linesWord(S.done)}`:'הפעם לא, וההדפס הושלם';$('ttl').innerHTML=`<bdi>${esc(s.title)}</bdi>`;$('inf').innerHTML=`<bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}<span class="st">. ${esc(s.story)}</span>`;
     const q=encodeURIComponent(s.title+' '+s.artist);$('yt').href='https://www.youtube.com/results?search_query='+q;$('ly').href='https://www.google.com/search?q='+q+(S.mode==='f'?'+lyrics':'+'+encodeURIComponent('מילים'));$('am').hidden=!c?.link;if(c?.link)$('am').href=c.link;$('share').textContent='העתקת תוצאה'}
@@ -113,7 +114,8 @@ Game.on(t=>{if(t==='new'){$('scene').style.opacity=0;$('poem').style.opacity=0;u
   else if(t==='line'){openLine();layers();ui()}else if(t==='done'){poem();ui();layers();$('next').focus({preventScroll:true})}
   else{ui();if(t==='miss'){$('q').value='';dirq();$('form').classList.remove('shake');void $('form').offsetWidth;$('form').classList.add('shake')}}});
 $('form').onsubmit=e=>{e.preventDefault();Game.guess($('q').value)};
-$('tips').onclick=e=>{const a=e.target.dataset?.a;if(a)Game[a]()};
+// לחיצה כפולה על השורה האחרונה לא חושפת בטעות את התשובה
+let full=0;Game.on(t=>{if(t==='line'&&S.step===4)full=Date.now()});$('more').onclick=()=>{if(Date.now()-full>800)Game.more()};
 $('sig').onclick=()=>S.who||S.done!==null?Game.play():Game.who();$('next').onclick=()=>Game.next();$('mf').onclick=()=>Game.mode('f');$('mh').onclick=()=>Game.mode('h');
 $('coll').onclick=()=>{const L=S.log;let run=0,best=0;for(const x of L){run=x.n?run+1:0;best=Math.max(best,run)}
   $('stats').innerHTML=[[L.filter(x=>x.n).length,'זוהו'],[run,'רצף'],[best,'רצף שיא']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
