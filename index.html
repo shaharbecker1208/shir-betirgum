@@ -104,7 +104,7 @@ function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=
   $('art').classList.toggle('h',S.mode==='h');$('q').placeholder=S.mode==='f'?'שם השיר באנגלית':'שם השיר בעברית';
   const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את החתימה</small>':(S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע')+'<small>באדיבות iTunes</small>';
   $('ask').hidden=o;$('fin').hidden=!o;$('coll').querySelector('b').textContent=S.log.length;
-  const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s><bdi>${esc(S.wrong.at(-1))}</bdi></s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
+  const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s dir="auto">${esc(S.wrong.at(-1))}</s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
   $('more').innerHTML=S.step===4?'לגלות את השיר':`עוד שורה<small>(${S.step+1} מתוך 4)</small>`;
   $('tips').innerHTML=t.join('');
   if(o){$('how').textContent=S.done?`נכון, אחרי ${linesWord(S.done)}`:'הפעם לא, וההדפס הושלם';$('ttl').innerHTML=`<bdi>${esc(s.title)}</bdi>`;$('inf').innerHTML=`<bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}<span class="st">. ${esc(s.story)}</span>`;
