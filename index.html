@@ -55,11 +55,9 @@ footer{padding:12px 0 clamp(12px,2.4vh,24px);min-height:112px}
 form{display:flex;align-items:center;gap:14px}
 #q{flex:1;font-size:clamp(23px,2.9vw,34px);height:56px;border-bottom:2px solid var(--ink);outline:0;caret-color:var(--seal)}
 #q::placeholder{color:var(--ink);opacity:.56}#q:focus{border-bottom-color:var(--seal);box-shadow:0 1px 0 var(--seal)}
-.go{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .2s}.go:hover{transform:rotate(-8deg) scale(1.06)}
-.go svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tips{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;font-size:16px;min-height:44px}
 #ask{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center}.tips{grid-column:1/-1}
-#more{background:var(--seal);color:#fff;font-size:20px;min-height:58px;min-width:232px;padding:0 24px;transition:transform .2s}#more:hover{transform:translateY(-2px)}#more:active{transform:translateY(1px)}#more small{font-size:16px;margin-inline-start:8px}
+#more{background:var(--seal);color:#fff;font-size:20px;min-height:58px;min-width:300px;padding:0 24px;transition:transform .2s}#more:hover{transform:translateY(-2px)}#more:active{transform:translateY(1px)}
 .tips s{opacity:.6;display:inline-block;max-width:min(24em,34vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #fin{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;min-height:88px}
 #fin>div{flex:1 1 300px}#fin h2{font-weight:400;font-size:clamp(30px,4.6vw,56px);line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}#fin p{font-size:17px}
@@ -70,12 +68,12 @@ dialog>div{padding:18px clamp(16px,4vw,56px)}dialog header{position:sticky;top:0
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px;padding-block:14px}
 .wall svg{width:100%;aspect-ratio:3/4;border:2px solid var(--ink);display:block}.wall .ink{opacity:1;transform:none}.wall .key{display:none}.wall p{font-size:16px;line-height:1.25;margin-top:8px}
 [hidden]{display:none!important}
-@media(max-width:640px){.long{display:none}.short{display:inline}header{min-height:54px;gap:16px}footer{min-height:188px;padding:10px 0}#ask{grid-template-columns:1fr;gap:8px}#more{min-height:52px}.tips{min-height:44px;align-content:start;line-height:1.35}.end{gap:0 14px}#inf .st{display:none}header{gap:13px!important}#fin{flex-wrap:nowrap;gap:14px;min-height:112px}#fin>div{flex:1 1 0}#next{padding:0 16px;font-size:18px;flex:none}#seal{bottom:16px}}
+@media(max-width:640px){.long{display:none}.short{display:inline}header{min-height:54px;gap:16px}footer{min-height:188px;padding:10px 0}#ask{grid-template-columns:1fr;gap:8px}#more{min-height:52px;min-width:0}.tips{min-height:44px;align-content:start;line-height:1.35}.end{gap:0 14px}#inf .st{display:none}header{gap:13px!important}#fin{flex-wrap:nowrap;gap:14px;min-height:112px}#fin>div{flex:1 1 0}#next{padding:0 16px;font-size:18px;flex:none}#seal{bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>שיר בתרגום</h1><button id="mf"><span class="long">לועזי בעברית</span><span class="short">לועזי</span></button><button id="mh"><span class="long">עברי באנגלית</span><span class="short">עברי</span></button><button id="coll">האוסף<b>0</b></button><button id="help" aria-label="איך משחקים?">?</button></header>
 <main id="art"><svg id="scene" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><canvas id="grain" aria-hidden="true"></canvas><ol id="poem" aria-live="polite"></ol><button id="sig"></button><div id="seal" hidden></div></main>
-<footer><div id="ask"><form id="form"><input id="q" aria-label="מה שם השיר?" placeholder="שם השיר באנגלית" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="rtl"><button class="go" aria-label="ניחוש"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button></form><button id="more"></button><div class="tips" id="tips" role="status"></div></div>
+<footer><div id="ask"><form id="form"><input id="q" aria-label="מה שם השיר?" placeholder="שם השיר באנגלית" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" dir="rtl"></form><button id="more"></button><div class="tips" id="tips" role="status"></div></div>
 <div id="fin" hidden><div><p id="how"></p><h2 id="ttl"></h2><p id="inf"></p><div class="end"><a id="yt" target="_blank" rel="noopener">ליוטיוב</a><a id="ly" target="_blank" rel="noopener">למילים</a><a id="am" target="_blank" rel="noopener">ל־Apple Music</a><button id="share">העתקת תוצאה</button></div></div><button id="next">לשיר הבא</button></div></footer>
 <dialog id="dlg"><div><header><h2>האוסף שלי</h2><button id="cls">סגירה</button></header><div id="stats"></div><div class="wall" id="wall"></div></div></dialog>
 <dialog id="hlp" aria-labelledby="hh"><div class="how"><h2 id="hh">איך משחקים?</h2><p>לפניכם שיר מוכר, מתורגם. מתחילים משורה אחת וכותבים את שם השיר: באנגלית לשיר לועזי, בעברית לשיר עברי.</p><p>טעות, או לחיצה על "עוד שורה", חושפת את השורה הבאה ומדפיסה עוד שכבה בתמונה. יש ארבע שורות, ולא תמיד מהפתיחה או מהפזמון.</p><p>תקועים? החותמת "מי שר?" מגלה את המבצע והשנה, ואחריה אפשר להשמיע קטע קצר.</p><button id="go">למשחק</button><small>השורות הן תרגום ועיבוד חופשי, ולא תמיד לפי הסדר בשיר. ההתקדמות נשמרת בדפדפן הזה בלבד. קטעי השמע באדיבות iTunes.</small></div></dialog>
@@ -105,7 +103,7 @@ function ui(){const s=S.song,o=S.done!==null;document.documentElement.dataset.p=
   const k=S.who||o,c=Game.clip();$('sig').hidden=k&&!c;$('sig').innerHTML=!k?'מי שר?<small>לגלות את הרמז</small>':S.playing?'עצירה':S.error?'ההשמעה נכשלה':'להשמיע קטע';
   $('ask').hidden=o;$('fin').hidden=!o;$('coll').querySelector('b').textContent=S.log.length;
   const t=[];if(S.who)t.push(`<span><bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}</span>`);if(!S.log.length&&S.step===1&&!S.who)t.push('<span>כל שורה שנחשפת מדפיסה עוד שכבה בתמונה</span>');if(S.wrong.length)t.push(`<span>לא <s dir="auto">${esc(S.wrong.at(-1))}</s>${S.step===4?', נסו שוב':', נחשפה עוד שורה'}</span>`);
-  $('more').innerHTML=S.step===4?'לגלות את השיר':`עוד שורה<small>(${S.step+1} מתוך 4)</small>`;
+  role();
   $('tips').innerHTML=t.join('');
   if(o){$('how').textContent=S.done?`נכון, אחרי ${linesWord(S.done)}`:'הפעם לא, וההדפס הושלם';$('ttl').innerHTML=`<bdi>${esc(s.title)}</bdi>`;$('inf').innerHTML=`<bdi>${esc(s.artist)}</bdi>, ${esc(s.year)}<span class="st">. ${esc(s.story)}</span>`;
     const q=encodeURIComponent(s.title+' '+s.artist);$('yt').href='https://www.youtube.com/results?search_query='+q;$('ly').href='https://www.google.com/search?q='+q+(S.mode==='f'?'+lyrics':'+'+encodeURIComponent('מילים'));$('am').hidden=!c?.link;if(c?.link)$('am').href=c.link;$('share').textContent='העתקת תוצאה'}
@@ -114,8 +112,10 @@ Game.on(t=>{if(t==='new'){$('scene').style.opacity=0;$('poem').style.opacity=0;u
   else if(t==='line'){openLine();layers();ui()}else if(t==='done'){poem();ui();layers();$('next').focus({preventScroll:true})}
   else{ui();if(t==='miss'){$('q').value='';dirq();$('form').classList.remove('shake');void $('form').offsetWidth;$('form').classList.add('shake')}}});
 $('form').onsubmit=e=>{e.preventDefault();Game.guess($('q').value)};
-// לחיצה כפולה על השורה האחרונה לא חושפת בטעות את התשובה
-let full=0;Game.on(t=>{if(t==='line'&&S.step===4)full=Date.now()});$('more').onclick=()=>{if(Date.now()-full>800)Game.more()};
+// כפתור אחד: שדה ריק פותח שורה, שדה עם טקסט בודק את הניחוש. נעילה קצרה כשהתפקיד מתחלף, כדי שלחיצה כפולה לא תפתח שורה או תגלה את התשובה בטעות
+let lock=0;const role=()=>{const t=$('q').value.trim()?'לבדוק את הניחוש':S.step===4?'לגלות את השיר':'לא יודעים? עוד שורה';if(t!==$('more').textContent)$('more').textContent=t};
+Game.on(t=>{if(t==='new'||t==='miss'||t==='line')lock=Date.now()+(t!=='line'||S.step===4?800:350)});
+$('more').onclick=()=>{if(Date.now()<lock)return;$('q').value.trim()?Game.guess($('q').value):Game.more()};
 $('sig').onclick=()=>S.who||S.done!==null?Game.play():Game.who();$('next').onclick=()=>Game.next();$('mf').onclick=()=>Game.mode('f');$('mh').onclick=()=>Game.mode('h');
 $('coll').onclick=()=>{const L=S.log;let run=0,best=0;for(const x of L){run=x.n?run+1:0;best=Math.max(best,run)}
   $('stats').innerHTML=[[L.filter(x=>x.n).length,'זוהו'],[run,'רצף'],[best,'רצף שיא']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
@@ -126,7 +126,8 @@ $('coll').onclick=()=>{const L=S.log;let run=0,best=0;for(const x of L){run=x.n?
 $('help').onclick=()=>$('hlp').showModal();$('go').onclick=()=>$('hlp').close();$('hlp').onclose=()=>Game.seenIntro();
 $('share').onclick=async()=>{const t=`שיר בתרגום\n"${S.song.rows[0]}"\n${S.done?'זיהיתי אחרי '+linesWord(S.done)+(S.who?', עם רמז':', בלי רמזים'):'לא זיהיתי'}\nמה השיר?\n${location.origin}`;try{await navigator.clipboard.writeText(t);$('share').textContent='הועתק'}catch{$('share').textContent='ההעתקה נחסמה'}};
 $('cls').onclick=()=>$('dlg').close();
-const dirq=()=>$('q').dir=$('q').value?'auto':'rtl';// לועזי: רק אותיות לטיניות. עברי: רק אותיות עבריות. מספרים, רווחים ופיסוק מותרים בשניהם
+const dirq=()=>{$('q').dir=$('q').value?'auto':'rtl';role()};
+// לועזי: רק אותיות לטיניות. עברי: רק אותיות עבריות. מספרים, רווחים ופיסוק מותרים בשניהם
 const only=()=>{const q=$('q'),bad=S.mode==='f'?/(?!\p{Script=Latin})\p{L}/gu:/(?!\p{Script=Hebrew})\p{L}/gu,v=q.value.replace(bad,'');
   if(v!==q.value){const at=q.value.slice(0,q.selectionStart).replace(bad,'').length;q.value=v;q.setSelectionRange(at,at);ui();$('tips').insertAdjacentHTML('afterbegin',`<span>${S.mode==='f'?'כאן כותבים רק באנגלית':'כאן כותבים רק בעברית'}</span>`)}dirq()};
 $('q').oninput=e=>{if(!e.isComposing)only()};$('q').addEventListener('compositionend',only);let rt,sz='';new ResizeObserver(()=>{const k=$('art').clientWidth+'x'+$('art').clientHeight;if(!sz||k===sz){sz=k;return}sz=k;clearTimeout(rt);rt=setTimeout(relay,120)}).observe($('art'));
